@@ -1,0 +1,120 @@
+@"
+# Основная конфигурация системы CS2 Aimbot
+
+# Настройки aimbot'а
+aimbot:
+  enabled: true
+  fov_radius: 200
+  smooth_factor: 1.5
+  head_bias: 0.2
+  max_targets: 10
+
+# Настройки triggerbot'а
+triggerbot:
+  enabled: false
+  fire_mode: "auto"
+  shoot_threshold: 20
+  burst_shots: 3
+  shot_delay: 0.1
+  min_confidence: 0.7
+
+# Настройки компенсации отдачи
+recoil:
+  enabled: true
+  profile_path: "data/profiles/recoil_profiles.json"
+  horizontal_factor: 1.0
+  vertical_factor: 1.0
+  weapon: "ak47"
+
+# Настройки захвата изображения
+capture:
+  source: "screen"
+  region: [0, 0, 1920, 1080]
+  camera_id: 0
+  resolution: [1920, 1080]
+  fps: 30
+
+# Настройки детектора
+detector:
+  model_path: "data/models/best.pt"
+  confidence: 0.3
+  device: "cuda"
+  half_precision: false
+  imgsz: 640
+
+# Настройки сбора датасета
+dataset:
+  enabled: false
+  save_path: "data/dataset/train"
+  min_confidence: 0.5
+  min_object_height: 32
+  save_interval: 0.5
+  max_per_minute: 30
+  max_per_bin: 10
+
+# Настройки качества изображения
+quality:
+  min_sharpness: 100
+  min_brightness: 40
+  max_brightness: 220
+  hash_distance: 6
+
+# Настройки интерфейса
+interface:
+  preview: true
+  show_fov: true
+  show_detections: true
+  show_status: true
+  preview_scale: 0.7
+
+# Настройки логирования
+logging:
+  level: "INFO"
+  file: "logs/autaim.log"
+  max_size: 10485760
+  backup_count: 5
+
+# Настройки горячих клавиш
+hotkeys:
+  aim_toggle: "F6"
+  trigger_toggle: "F7"
+  master_toggle: "F8"
+  team_cycle: "F9"
+  firemode_cycle: "F10"
+  dataset_toggle: "F11"
+  screenshot: "F12"
+
+# Настройки командных фильтров
+team_filter: "ALL"
+
+# Настройки обучения
+training:
+  epochs: 100
+  batch_size: 16
+  learning_rate: 0.01
+  weight_decay: 0.0005
+  momentum: 0.937
+  imgsz: 640
+
+# Настройки аугментации
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+
+# Настройки системы
+system:
+  detection_interval: 2
+  mouse_delay: 0.01
+  max_fps: 60
+  process_priority: "normal"
+"@ | Out-File -FilePath "configs/default.yaml" -Encoding UTF8
